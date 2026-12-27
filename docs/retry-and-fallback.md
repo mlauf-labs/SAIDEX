@@ -50,6 +50,10 @@ result, stats = await extract_data(
 The same mechanism applies to invalid tool calls (malformed JSON): the library
 detects them, includes the parse error in the retry message, and tries again.
 
+One retry sends no feedback: when Claude stops with `schema_enforcement_failed`, the
+response is discarded and the same request is sent again — see
+[Extraction Modes](extraction-modes.md#output-that-does-not-match-the-enforced-schema).
+
 ---
 
 ## Fallback model

@@ -123,6 +123,25 @@ keeping `tool_choice` and `parallel_tool_calls`, without consuming a validation
 retry.  This costs one extra failed request per call for such schemas; avoid it
 by choosing `COMPATIBLE` or JSON mode up front.  `auto_relax=False` disables it.
 
+### Output that does not match the enforced schema
+
+Claude models later than 5.5 (such as Opus 5.6 and Sonnet 5.6) can stop with
+`schema_enforcement_failed`: strict output did not match the schema and may be cut
+off.  This can happen with `tool_choice="auto"` and `strict=True`, or when you set an
+output format on the model yourself.  The default flags are not affected, because
+these models refuse a forced `tool_choice` and SAIDEX then continues without `strict`.
+
+SAIDEX discards such a response, runs none of its tool calls, and:
+
+1. sends the same request again without feedback, which uses one attempt;
+2. after a second failure in a row, binds the plain schema without using an attempt.
+   If there is no strict schema to drop (JSON mode, `auto_relax=False`, the agent
+   loop), it stops and the fallback model takes over.
+
+If the run fails, `stats.failure_reason` is
+[`schema_enforcement_failed`](failure-reasons.md).  Discarded responses are billed and
+counted in `stats.format_errors`.
+
 ### Automatic recovery
 
 You usually do not have to configure anything.  When a provider rejects the
