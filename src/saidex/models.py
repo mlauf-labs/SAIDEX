@@ -221,12 +221,16 @@ class FailureReason(StrEnum):
         NO_TOOL_CALL: Agent loop with tool-calling final answers only: the
             model replied with plain text instead of calling a tool, and no
             retries were left.
+        SCHEMA_ENFORCEMENT_FAILED: The provider ended the last attempt because
+            its output did not match the enforced schema (Claude models later
+            than 5.5).  The response was discarded.
     """
 
     VALIDATION_EXHAUSTED = "validation_exhausted"
     PARSE_ERROR = "parse_error"
     LLM_ERROR = "llm_error"
     NO_TOOL_CALL = "no_tool_call"
+    SCHEMA_ENFORCEMENT_FAILED = "schema_enforcement_failed"
 
 
 class ModelErrorKind(StrEnum):

@@ -25,6 +25,7 @@ def test_failure_reason_values_are_stable() -> None:
         "parse_error",
         "llm_error",
         "no_tool_call",
+        "schema_enforcement_failed",
     ]
 
 
