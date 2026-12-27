@@ -66,7 +66,9 @@ class ToolCallConfig:
             schema, or a ``TypeError`` from a
             ``bind_tools`` implementation that does not accept them — the schema
             tool is re-bound **once** with :attr:`COMPATIBLE` and the attempt
-            continues, without consuming a validation retry.
+            continues, without consuming a validation retry.  Also allows the
+            switch to the plain schema after two ``schema_enforcement_failed``
+            responses in a row.
     """
 
     tool_choice: Literal["forced", "auto"] | None = "forced"
@@ -339,7 +341,9 @@ class _ExtractionStatsBase:
             ``None`` on success.  Compares equal to its plain string value.  See the *Failure reasons* page in the documentation.
         schema_name: Name of the schema that was extracted.
         format_errors: Number of pure parse/tool-call failures (malformed JSON
-            or tool calls) — as opposed to schema-validation mismatches.
+            or tool calls, or a response discarded because of
+            ``schema_enforcement_failed``) — as opposed to schema-validation
+            mismatches.
         field_issues: Every field-level validation problem seen across all
             attempts, in chronological order.  Populated even when
             :attr:`success` is ``True`` (self-corrected errors).

@@ -135,10 +135,13 @@ SAIDEX discards such a response, runs none of its tool calls, and:
 
 1. sends the same request again without feedback, which uses one attempt;
 2. after a second failure in a row, binds the plain schema without using an attempt.
-   If there is no strict schema to drop (JSON mode, `auto_relax=False`, the agent
-   loop), it stops and the fallback model takes over.
+   Another failure directly after that ends this model's run.
 
-If the run fails, `stats.failure_reason` is
+Where SAIDEX cannot switch to a plain schema, the second failure in a row already ends
+this model's run, and the fallback model takes over if there is one.  This applies to
+JSON mode, the agent loop, `auto_relax=False` and schemas that have no strict form.
+
+If the run ends with a discarded response, `stats.failure_reason` is
 [`schema_enforcement_failed`](failure-reasons.md).  Discarded responses are billed and
 counted in `stats.format_errors`.
 

@@ -79,7 +79,7 @@ stats.total_retries     # int — sum of both
 stats.fallback_used     # bool — did the fallback model run?
 stats.salvaged          # bool — result produced by an on_exhausted hook
 stats.reasoning_effort  # str | None — reasoning level of the deciding attempt (escalation only)
-stats.format_errors     # int — pure parse / tool-call failures
+stats.format_errors     # int — parse / tool-call failures and discarded responses
 stats.problem_fields    # tuple[str, ...] — fields that ever failed validation
 stats.field_issues      # tuple[FieldIssue, ...] — structured per-field problems
 stats.last_candidate    # last schema-valid but rejected instance
