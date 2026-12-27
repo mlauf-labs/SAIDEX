@@ -337,10 +337,12 @@ async def test_agent_loop_does_not_repair_a_cut_off_json_answer() -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("limits", "requests"),
-    [({}, 2), ({"max_validation_retries": 0}, 1), ({"max_iterations": 1}, 1)],
+    ("limits", "requests", "retries"),
+    [({}, 2, 1), ({"max_validation_retries": 0}, 1, 0), ({"max_iterations": 1}, 1, 0)],
 )
-async def test_agent_loop_reports_the_reason(limits: dict[str, int], requests: int) -> None:
+async def test_agent_loop_reports_the_reason(
+    limits: dict[str, int], requests: int, retries: int, caplog: pytest.LogCaptureFixture
+) -> None:
     llm = make_llm([_failed()] * 4)
 
     result, stats = await run_extractor_agent(llm, Person, _messages(), tools=[], **limits)
@@ -348,3 +350,18 @@ async def test_agent_loop_reports_the_reason(limits: dict[str, int], requests: i
     assert result is None
     assert llm.ainvoke.call_count == requests
     assert stats.failure_reason is FailureReason.SCHEMA_ENFORCEMENT_FAILED
+    assert stats.validation_retries == retries
+    assert "giving up on this model" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_agent_loop_does_not_blame_a_failure_it_recovered_from() -> None:
+    lookup_call = _answer({"key": "a"}, "lookup")
+    llm = make_llm([_failed(), lookup_call, lookup_call])
+
+    result, stats = await run_extractor_agent(
+        llm, Person, _messages(), tools=[_lookup([])], max_iterations=3
+    )
+
+    assert result is None
+    assert stats.failure_reason is FailureReason.VALIDATION_EXHAUSTED

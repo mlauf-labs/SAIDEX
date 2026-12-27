@@ -1994,7 +1994,11 @@ async def _run_extractor_agent_with_model(
             enforcement_failures += 1
             format_errors += 1
             failure_reason = FailureReason.SCHEMA_ENFORCEMENT_FAILED
-            give_up = enforcement_failures > 1 or validation_retries >= max_validation_retries
+            give_up = (
+                enforcement_failures > 1
+                or validation_retries >= max_validation_retries
+                or iterations >= max_iterations
+            )
             logger.warning(
                 "%s: agent loop output for %s did not match the enforced schema — "
                 "response discarded, %s.",
@@ -2007,6 +2011,10 @@ async def _run_extractor_agent_with_model(
             validation_retries += 1
             continue
         enforcement_failures = 0
+        if failure_reason is FailureReason.SCHEMA_ENFORCEMENT_FAILED:
+            # Recovered: helper-tool rounds set no reason of their own, so a run that
+            # later exhausts max_iterations would still be blamed on this failure.
+            failure_reason = None
 
         # Always append the assistant response to maintain conversation integrity.
         messages.append(response)
