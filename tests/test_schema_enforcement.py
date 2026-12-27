@@ -5,15 +5,17 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from pydantic import BaseModel
 
 from saidex import (
     ExtractionMode,
     FailureReason,
+    Tool,
     ToolCallConfig,
     extract_data,
     extract_data_list,
+    run_extractor_agent,
 )
 from saidex.extractor import _schema_enforcement_failed
 from tests._mock_llm import make_llm
@@ -29,6 +31,10 @@ class Person(BaseModel):
 class Tagged(BaseModel):
     name: str
     tags: dict[str, str]
+
+
+class LookupArgs(BaseModel):
+    key: str
 
 
 def _messages() -> list[BaseMessage]:
@@ -271,3 +277,74 @@ async def test_earlier_candidate_reaches_on_exhausted() -> None:
 
     assert result == Person(name="Alice")
     assert stats.salvaged is True
+
+
+# --- agent loop -----------------------------------------------------------------
+
+
+def _lookup(executed: list[str]) -> Tool:
+    async def lookup(key: str) -> str:
+        executed.append(key)
+        return "found"
+
+    return Tool(name="lookup", description="Look up a key.", parameters=LookupArgs, handler=lookup)
+
+
+@pytest.mark.asyncio
+async def test_agent_loop_discards_the_response_and_its_tool_calls() -> None:
+    executed: list[str] = []
+    llm = make_llm([_failed(tool_calls=[_call("lookup", {"key": "a"})]), _answer(OK)])
+
+    result, stats = await run_extractor_agent(llm, Person, _messages(), tools=[_lookup(executed)])
+
+    assert result == Person(name="Alice")
+    assert executed == []
+    assert (stats.validation_retries, stats.format_errors, stats.iterations) == (1, 1, 2)
+
+
+@pytest.mark.asyncio
+async def test_agent_loop_keeps_finished_tool_rounds_and_resets_the_count() -> None:
+    executed: list[str] = []
+    history: list[list[type[BaseMessage]]] = []
+    llm = make_llm([])
+    replies = iter([_failed(), _answer({"key": "a"}, "lookup"), _failed("cut"), _answer(OK)])
+
+    async def ainvoke(messages: list[BaseMessage], *_: Any, **__: Any) -> AIMessage:
+        history.append([type(m) for m in messages])
+        return next(replies)
+
+    llm.bind_tools.return_value.ainvoke = ainvoke
+
+    result, _ = await run_extractor_agent(llm, Person, _messages(), tools=[_lookup(executed)])
+
+    assert result == Person(name="Alice")
+    assert executed == ["a"]
+    assert history[0] == history[1]
+    assert history[2] == history[3]
+    assert history[3][-2:] == [AIMessage, ToolMessage]
+
+
+@pytest.mark.asyncio
+async def test_agent_loop_does_not_repair_a_cut_off_json_answer() -> None:
+    llm = make_llm([_failed('{"name": "Al'), _json('{"name": "Alice"}')])
+
+    result, _ = await run_extractor_agent(
+        llm, Person, _messages(), tools=[], final_answer_mode=ExtractionMode.JSON
+    )
+
+    assert result == Person(name="Alice")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("limits", "requests"),
+    [({}, 2), ({"max_validation_retries": 0}, 1), ({"max_iterations": 1}, 1)],
+)
+async def test_agent_loop_reports_the_reason(limits: dict[str, int], requests: int) -> None:
+    llm = make_llm([_failed()] * 4)
+
+    result, stats = await run_extractor_agent(llm, Person, _messages(), tools=[], **limits)
+
+    assert result is None
+    assert llm.ainvoke.call_count == requests
+    assert stats.failure_reason is FailureReason.SCHEMA_ENFORCEMENT_FAILED

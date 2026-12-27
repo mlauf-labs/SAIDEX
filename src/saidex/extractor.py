@@ -1942,6 +1942,8 @@ async def _run_extractor_agent_with_model(
     candidate: MODEL_T | None = None
     rejection: tuple[FieldIssue, ...] = ()
     current_level: str | None = None
+    #: Responses in a row that the provider ended with ``schema_enforcement_failed``.
+    enforcement_failures = 0
 
     def _stats(success: bool, reason: FailureReason | None) -> ExtractorRunStats:
         return ExtractorRunStats(
@@ -1986,6 +1988,25 @@ async def _run_extractor_agent_with_model(
             break
 
         iterations += 1
+
+        if _schema_enforcement_failed(response):
+            # Kept out of the history, and its tool calls must not run.
+            enforcement_failures += 1
+            format_errors += 1
+            failure_reason = FailureReason.SCHEMA_ENFORCEMENT_FAILED
+            give_up = enforcement_failures > 1 or validation_retries >= max_validation_retries
+            logger.warning(
+                "%s: agent loop output for %s did not match the enforced schema — "
+                "response discarded, %s.",
+                model_label,
+                schema.__name__,
+                "giving up on this model" if give_up else "sending the same request again",
+            )
+            if give_up:
+                break
+            validation_retries += 1
+            continue
+        enforcement_failures = 0
 
         # Always append the assistant response to maintain conversation integrity.
         messages.append(response)
