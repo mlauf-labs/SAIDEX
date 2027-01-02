@@ -1942,6 +1942,8 @@ async def _run_extractor_agent_with_model(
     candidate: MODEL_T | None = None
     rejection: tuple[FieldIssue, ...] = ()
     current_level: str | None = None
+    #: Responses in a row that the provider ended with ``schema_enforcement_failed``.
+    enforcement_failures = 0
 
     def _stats(success: bool, reason: FailureReason | None) -> ExtractorRunStats:
         return ExtractorRunStats(
@@ -1986,6 +1988,33 @@ async def _run_extractor_agent_with_model(
             break
 
         iterations += 1
+
+        if _schema_enforcement_failed(response):
+            # Kept out of the history, and its tool calls must not run.
+            enforcement_failures += 1
+            format_errors += 1
+            failure_reason = FailureReason.SCHEMA_ENFORCEMENT_FAILED
+            give_up = (
+                enforcement_failures > 1
+                or validation_retries >= max_validation_retries
+                or iterations >= max_iterations
+            )
+            logger.warning(
+                "%s: agent loop output for %s did not match the enforced schema — "
+                "response discarded, %s.",
+                model_label,
+                schema.__name__,
+                "giving up on this model" if give_up else "sending the same request again",
+            )
+            if give_up:
+                break
+            validation_retries += 1
+            continue
+        enforcement_failures = 0
+        if failure_reason is FailureReason.SCHEMA_ENFORCEMENT_FAILED:
+            # Recovered: helper-tool rounds set no reason of their own, so a run that
+            # later exhausts max_iterations would still be blamed on this failure.
+            failure_reason = None
 
         # Always append the assistant response to maintain conversation integrity.
         messages.append(response)
@@ -2424,6 +2453,25 @@ def _strict_incompatibility(schema: type[BaseModel]) -> str | None:
     return _model_incompatibility(schema, [])
 
 
+#: Stop reason of Claude models later than 5.5 when strict output did not match.
+_SCHEMA_ENFORCEMENT_FAILED = "schema_enforcement_failed"
+
+
+def _schema_enforcement_failed(response: Any) -> bool:
+    """Whether the provider reports that the output did not match the enforced schema.
+
+    Such a response arrives with HTTP 200 but may be empty or cut off, so it must
+    be discarded before anything parses or repairs it.
+    """
+    metadata = getattr(response, "response_metadata", None)
+    if not isinstance(metadata, Mapping):
+        return False
+    return _SCHEMA_ENFORCEMENT_FAILED in (
+        metadata.get("stop_reason"),
+        metadata.get("finish_reason"),
+    )
+
+
 def _schema_tool(schema: type[BaseModel], *, strict: bool) -> dict[str, Any]:
     """Build the OpenAI-style tool definition of *schema*, strict or plain.
 
@@ -2629,6 +2677,8 @@ async def _try_with_model(
     #: was already swapped for the plain tool (a separate one-shot relaxation).
     strict_bound = False
     strict_relaxed = False
+    #: Responses in a row that the provider ended with ``schema_enforcement_failed``.
+    enforcement_failures = 0
 
     if mode is ExtractionMode.TOOL_CALLING:
         schema_label: str = convert_to_openai_tool(schema)["function"]["name"]
@@ -2812,6 +2862,43 @@ async def _try_with_model(
                 _classify_invocation_error(exc, level, model_label),
                 reasoning_effort=last_level,
             )
+
+        if _schema_enforcement_failed(response):
+            # No feedback message: the request is valid, the provider asks to resend it.
+            enforcement_failures += 1
+            format_errors += 1
+            failure_reason = FailureReason.SCHEMA_ENFORCEMENT_FAILED
+            repeated = enforcement_failures > 1
+            if repeated and flags.auto_relax and strict_bound:
+                logger.warning(
+                    "%s: output for %s did not match the enforced schema again — response "
+                    "discarded, re-binding the plain schema.",
+                    model_label,
+                    schema.__name__,
+                )
+                strict_relaxed = True
+                llm, strict_bound = _bind_schema_tool(
+                    llm_model, schema, schema_label, flags, model_label, force_plain=True
+                )
+                # Deliberately no ``remaining -= 1``, so the plain schema still gets a
+                # correction round with the default number of attempts.
+                continue
+            retries += 1
+            remaining -= 1
+            give_up = repeated or remaining <= 0
+            logger.warning(
+                "%s: output for %s did not match the enforced schema (attempt %d/%d) — "
+                "response discarded, %s.",
+                model_label,
+                schema.__name__,
+                retries,
+                max_retries,
+                "giving up on this model" if give_up else "sending the same request again",
+            )
+            if give_up:
+                break
+            continue
+        enforcement_failures = 0
 
         # --- Extract candidate arguments (mode-specific) ---
         if mode is ExtractionMode.TOOL_CALLING:

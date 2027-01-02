@@ -50,6 +50,10 @@ result, stats = await extract_data(
 The same mechanism applies to invalid tool calls (malformed JSON): the library
 detects them, includes the parse error in the retry message, and tries again.
 
+One retry sends no feedback: when Claude stops with `schema_enforcement_failed`, the
+response is discarded and the same request is sent again — see
+[Extraction Modes](extraction-modes.md#output-that-does-not-match-the-enforced-schema).
+
 ---
 
 ## Fallback model
@@ -138,8 +142,9 @@ print(stats.reasoning_effort)              # level of the attempt that decided t
 - The fallback model only escalates with its own `fallback_reasoning_escalation`.
 - With a profile, unknown level names raise `ValueError` before any call; a
   plain string (`"high"`) or an empty list is rejected too.
-- In the agent loop, only final-answer attempts move to the next level;
-  helper-tool calls keep the current one.
+- In the agent loop, only final-answer attempts and responses discarded because of
+  `schema_enforcement_failed` move to the next level; helper-tool calls keep the
+  current one.
 - The level is bound as `reasoning_effort`, so the integration must accept it:
   - `ChatOpenAI` works (Chat Completions maps it to `reasoning_effort`, the
     Responses API to `reasoning.effort`).
