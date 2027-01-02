@@ -233,8 +233,8 @@ resolution, stats = await extract_data_with_tools(
 ```
 
 The loop also accepts `reasoning_escalation` and `fallback_reasoning_escalation`.
-Reasoning levels advance with final-answer attempts only; helper-tool calls keep
-the current level. See
+Reasoning levels advance with final-answer attempts and with responses discarded
+because of `schema_enforcement_failed`; helper-tool calls keep the current level. See
 [Reasoning-effort escalation](retry-and-fallback.md#reasoning-effort-escalation).
 
 ---
@@ -297,8 +297,9 @@ nested under the loop alongside the LLM generations. See
 
 `validator=with_context(fn)` works in the agent loop as well. There,
 `ValidatorContext.max_attempts` is `max_validation_retries + 1`, and the attempt
-counter moves only with final-answer attempts (including malformed ones), not
-with helper-tool calls. If the model sends several final answers in one
+counter moves only with final-answer attempts (including malformed ones) and
+responses discarded because of `schema_enforcement_failed`, not with helper-tool
+calls. If the model sends several final answers in one
 response, each of them may be checked with `is_final=True`.
 
 ```python

@@ -255,7 +255,7 @@ stats.fallback_used     # bool — was the fallback model invoked?
 stats.salvaged          # bool — result produced by an on_exhausted hook
 stats.reasoning_effort  # str | None — reasoning level of the deciding attempt (escalation only)
 stats.item_count        # int — items returned by extract_data_list (else 0)
-stats.format_errors     # int — pure parse / tool-call failures
+stats.format_errors     # int — parse / tool-call failures and discarded responses
 stats.problem_fields    # tuple[str, ...] — fields that ever failed validation
 stats.field_issues      # tuple[FieldIssue, ...] — structured per-field problems
 stats.last_candidate    # last schema-valid but rejected instance
@@ -972,7 +972,7 @@ means the keyword argument is **omitted from the request** — not sent as `fals
 | `tool_choice` | `"forced" \| "auto" \| None` | `"forced"` | Force the schema tool by name, let the model choose, or send no `tool_choice` |
 | `strict` | `bool \| None` | `True` | Request provider-side strict schema adherence (applied to the tool schema; falls back to non-strict for unsupported shapes), or `None` to omit |
 | `parallel_tool_calls` | `bool \| None` | `False` | Value for `parallel_tool_calls`, or `None` to omit |
-| `auto_relax` | `bool` | `True` | On a flag rejection (HTTP 400 or `TypeError`), re-bind once with `COMPATIBLE` instead of failing |
+| `auto_relax` | `bool` | `True` | On a flag rejection (HTTP 400 or `TypeError`), re-bind once with `COMPATIBLE` instead of failing. Also allows the switch to the plain schema after two `schema_enforcement_failed` responses in a row |
 
 Presets: `ToolCallConfig.OPENAI` (the defaults above) and
 `ToolCallConfig.COMPATIBLE` (`tool_choice="auto"`, no `strict`, no
