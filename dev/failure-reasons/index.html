@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1349,12 +1349,12 @@
 <p>When an extraction ends without a result, <code>stats.success</code> is <code>False</code> and
 <code>stats.failure_reason</code> says why. The value is a <code>saidex.FailureReason</code>, a
 <code>StrEnum</code>: it compares equal to its plain string, so both styles work.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span> <span class="nn">saidex</span> <span class="kn">import</span> <span class="n">FailureReason</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">result</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">extract_data</span><span class="p">(</span><span class="n">llm</span><span class="p">,</span> <span class="n">Invoice</span><span class="p">,</span> <span class="n">messages</span><span class="p">)</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">if</span> <span class="n">stats</span><span class="o">.</span><span class="n">failure_reason</span> <span class="ow">is</span> <span class="n">FailureReason</span><span class="o">.</span><span class="n">LLM_ERROR</span><span class="p">:</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">schedule_retry_later</span><span class="p">()</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">elif</span> <span class="n">stats</span><span class="o">.</span><span class="n">failure_reason</span> <span class="o">==</span> <span class="s2">&quot;validation_exhausted&quot;</span><span class="p">:</span>   <span class="c1"># same thing, as a string</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">elif</span> <span class="n">stats</span><span class="o">.</span><span class="n">failure_reason</span> <span class="o">==</span> <span class="s2">"validation_exhausted"</span><span class="p">:</span>   <span class="c1"># same thing, as a string</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">send_to_review_queue</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="the-reasons">The reasons<a class="headerlink" href="#the-reasons" title="Permanent link">&para;</a></h2>
@@ -1396,6 +1396,13 @@
 <td>The model ignores tools; the prompt does not ask for the final-answer tool.</td>
 <td><strong>Yes</strong>, if an <em>earlier</em> attempt produced one. Check <code>stats.last_candidate</code>.</td>
 <td>Rarely. Adjust the prompt, or use <code>final_answer_mode=ExtractionMode.JSON</code>.</td>
+</tr>
+<tr>
+<td><code>schema_enforcement_failed</code></td>
+<td>The provider ended the last attempt because its output did not match the enforced schema. SAIDEX discarded the response.</td>
+<td>Claude models later than 5.5 with <code>strict=True</code> or an output format set on the model: the input lacks a required value, or prompt and schema ask for different keys.</td>
+<td><strong>Yes</strong>, if an <em>earlier</em> attempt produced one. Check <code>stats.last_candidate</code>.</td>
+<td>Rarely with the same input. Allow <code>None</code> for values that can be missing, and use the same keys in prompt and schema.</td>
 </tr>
 </tbody>
 </table>
@@ -1539,11 +1546,11 @@ batch variants and the agent loop.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
 
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
 <script

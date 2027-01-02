@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1604,12 +1604,12 @@ repairs and validates tool calls <strong>before</strong> executing them. When a 
 wrong, either the agent fixes it from SAIDEX's structured feedback or SAIDEX
 corrects it itself — the agent loop keeps running instead of breaking on a
 malformed call.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;saidex[langgraph]&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"saidex[langgraph]"</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span> <span class="nn">saidex.langgraph</span> <span class="kn">import</span> <span class="n">SaidexToolNode</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex.langgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">SaidexToolNode</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">tool_node</span> <span class="o">=</span> <span class="n">SaidexToolNode</span><span class="p">(</span><span class="n">tools</span><span class="p">)</span>          <span class="c1"># instead of ToolNode(tools)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">&quot;tools&quot;</span><span class="p">,</span> <span class="n">tool_node</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">graph</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="s2">"tools"</span><span class="p">,</span> <span class="n">tool_node</span><span class="p">)</span>
 </code></pre></div>
 <p>Core <code>saidex</code> never imports <code>langgraph</code> — this integration lives entirely in
 <code>saidex.langgraph</code> and is only pulled in when you import it.</p>
@@ -1657,7 +1657,7 @@ feedback (missing fields, type errors, allowed enum values, required changes).</
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span> <span class="nn">saidex.langgraph</span> <span class="kn">import</span> <span class="n">SaidexToolNode</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex.langgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">SaidexToolNode</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">tool_node</span> <span class="o">=</span> <span class="n">SaidexToolNode</span><span class="p">(</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">tools</span><span class="p">,</span>
@@ -1745,12 +1745,12 @@ text, whether correction ran, the conversation and the graph state. It returns:<
 <li><code>None</code> — the default feedback.</li>
 </ul>
 <p>An exception raised by the hook propagates and stops the run.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span> <span class="nn">saidex</span> <span class="kn">import</span> <span class="n">UnresolvedToolCall</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnresolvedToolCall</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">def</span> <span class="nf">fill_user_id</span><span class="p">(</span><span class="n">call</span><span class="p">:</span> <span class="n">UnresolvedToolCall</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">if</span> <span class="n">call</span><span class="o">.</span><span class="n">tool_name</span> <span class="o">==</span> <span class="s2">&quot;get_orders&quot;</span> <span class="ow">and</span> <span class="n">call</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">call</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">call</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;user_id&quot;</span><span class="p">]}</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">fill_user_id</span><span class="p">(</span><span class="n">call</span><span class="p">:</span> <span class="n">UnresolvedToolCall</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">if</span> <span class="n">call</span><span class="o">.</span><span class="n">tool_name</span> <span class="o">==</span> <span class="s2">"get_orders"</span> <span class="ow">and</span> <span class="n">call</span><span class="o">.</span><span class="n">args</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">call</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">:</span> <span class="n">call</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]}</span>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="k">return</span> <span class="kc">None</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
@@ -1764,16 +1764,16 @@ ids that make the next model call fail.</p>
 execution and again when the tool runs. They receive no context (LangChain
 calls them without one at execution), and should be free of side effects.</p>
 <p>For checks that need context, pass per-tool validators:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span> <span class="nn">saidex</span> <span class="kn">import</span> <span class="n">ToolCallValidatorContext</span><span class="p">,</span> <span class="n">ValidationIssue</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolCallValidatorContext</span><span class="p">,</span> <span class="n">ValidationIssue</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span> <span class="nf">order_belongs_to_user</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">ToolCallValidatorContext</span><span class="p">):</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">order_id</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">&quot;user_id&quot;</span><span class="p">]):</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="n">ValidationIssue</span><span class="p">(</span><span class="n">message</span><span class="o">=</span><span class="s2">&quot;order does not belong to the user&quot;</span><span class="p">,</span> <span class="n">field_path</span><span class="o">=</span><span class="s2">&quot;order_id&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">order_belongs_to_user</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="n">ToolCallValidatorContext</span><span class="p">):</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">order_id</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]):</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="k">return</span> <span class="n">ValidationIssue</span><span class="p">(</span><span class="n">message</span><span class="o">=</span><span class="s2">"order does not belong to the user"</span><span class="p">,</span> <span class="n">field_path</span><span class="o">=</span><span class="s2">"order_id"</span><span class="p">)</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">return</span> <span class="kc">None</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">tool_node</span> <span class="o">=</span> <span class="n">SaidexToolNode</span><span class="p">(</span><span class="n">tools</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;cancel_order&quot;</span><span class="p">:</span> <span class="n">order_belongs_to_user</span><span class="p">})</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">tool_node</span> <span class="o">=</span> <span class="n">SaidexToolNode</span><span class="p">(</span><span class="n">tools</span><span class="p">,</span> <span class="n">validators</span><span class="o">=</span><span class="p">{</span><span class="s2">"cancel_order"</span><span class="p">:</span> <span class="n">order_belongs_to_user</span><span class="p">})</span>
 </code></pre></div>
 <p>A validator is called as <code>fn(args, ctx)</code> and returns what an <code>extract_data</code>
 <code>validator=</code> returns: <code>None</code> to accept, a <code>str</code> or <code>ValidationIssue</code>s to
@@ -1852,7 +1852,7 @@ async-only tools need <code>ainvoke</code>.</p>
 <code>outcome</code> (<code>executed</code>, <code>corrected</code>, <code>salvaged</code>, <code>feedback</code>, <code>dropped</code>),
 <code>repaired</code>, <code>prevalidated</code>, <code>correction_attempted</code>, <code>correction_retries</code> and
 <code>field_issues</code> (including tool-validator issues):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span> <span class="nn">saidex</span> <span class="kn">import</span> <span class="n">collect_stats</span><span class="p">,</span> <span class="n">on_tool_node</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex</span><span class="w"> </span><span class="kn">import</span> <span class="n">collect_stats</span><span class="p">,</span> <span class="n">on_tool_node</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">async</span> <span class="k">with</span> <span class="n">collect_stats</span><span class="p">()</span> <span class="k">as</span> <span class="n">sink</span><span class="p">:</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">graph</span><span class="o">.</span><span class="n">ainvoke</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
@@ -1974,11 +1974,11 @@ Validating right after the model call is tracked in
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
 
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
 <script

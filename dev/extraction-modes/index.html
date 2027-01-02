@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -649,6 +649,17 @@
     <span class="md-ellipsis">
       
         Strict tool schemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-that-does-not-match-the-enforced-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output that does not match the enforced schema
       
     </span>
   </a>
@@ -1428,6 +1439,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#output-that-does-not-match-the-enforced-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output that does not match the enforced schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#automatic-recovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1587,7 +1609,7 @@
 <p>The library supports two strategies for getting structured output out of an
 LLM.  Both are selected with the <code>mode</code> parameter on <code>extract_data_from_text</code> and
 <code>extract_data</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span> <span class="nn">saidex</span> <span class="kn">import</span> <span class="n">ExtractionMode</span><span class="p">,</span> <span class="n">extract_data_from_text</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtractionMode</span><span class="p">,</span> <span class="n">extract_data_from_text</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Tool calling (default)</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">result</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">extract_data_from_text</span><span class="p">(</span><span class="n">llm</span><span class="p">,</span> <span class="n">MySchema</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
@@ -1641,7 +1663,7 @@ hosting Kimi/Moonshot, some Qwen or DeepSeek deployments — reject one or more 
 those flags with an HTTP 400, even though the model itself calls tools perfectly
 well.</p>
 <p><code>ToolCallConfig</code> makes each flag configurable:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span> <span class="nn">saidex</span> <span class="kn">import</span> <span class="n">ToolCallConfig</span><span class="p">,</span> <span class="n">extract_data</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">saidex</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolCallConfig</span><span class="p">,</span> <span class="n">extract_data</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">result</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">extract_data</span><span class="p">(</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">llm</span><span class="p">,</span> <span class="n">MySchema</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
@@ -1720,6 +1742,24 @@ compilation"), SAIDEX logs a warning and re-binds the plain schema <strong>once<
 keeping <code>tool_choice</code> and <code>parallel_tool_calls</code>, without consuming a validation
 retry.  This costs one extra failed request per call for such schemas; avoid it
 by choosing <code>COMPATIBLE</code> or JSON mode up front.  <code>auto_relax=False</code> disables it.</p>
+<h3 id="output-that-does-not-match-the-enforced-schema">Output that does not match the enforced schema<a class="headerlink" href="#output-that-does-not-match-the-enforced-schema" title="Permanent link">&para;</a></h3>
+<p>Claude models later than 5.5 (such as Opus 5.6 and Sonnet 5.6) can stop with
+<code>schema_enforcement_failed</code>: strict output did not match the schema and may be cut
+off.  This can happen with <code>tool_choice="auto"</code> and <code>strict=True</code>, or when you set an
+output format on the model yourself.  The default flags are not affected, because
+these models refuse a forced <code>tool_choice</code> and SAIDEX then continues without <code>strict</code>.</p>
+<p>SAIDEX discards such a response, runs none of its tool calls, and:</p>
+<ol>
+<li>sends the same request again without feedback, which uses one attempt;</li>
+<li>after a second failure in a row, binds the plain schema without using an attempt.
+   Another failure directly after that ends this model's run.</li>
+</ol>
+<p>Where SAIDEX cannot switch to a plain schema, the second failure in a row already ends
+this model's run, and the fallback model takes over if there is one.  This applies to
+JSON mode, the agent loop, <code>auto_relax=False</code> and schemas that have no strict form.</p>
+<p>If the run ends with a discarded response, <code>stats.failure_reason</code> is
+<a href="../failure-reasons/"><code>schema_enforcement_failed</code></a>.  Discarded responses are billed and
+counted in <code>stats.format_errors</code>.</p>
 <h3 id="automatic-recovery">Automatic recovery<a class="headerlink" href="#automatic-recovery" title="Permanent link">&para;</a></h3>
 <p>You usually do not have to configure anything.  When a provider rejects the
 bound flags — an HTTP 400 naming <code>strict</code> / <code>tool_choice</code> /
@@ -1773,7 +1813,7 @@ reply with a single raw JSON object.  The library parses the response
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>below. Output ONLY the raw JSON object — no markdown code fences, no comments,
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>and no explanatory text before or after it.
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>JSON Schema for &#39;MySchema&#39;:
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>JSON Schema for 'MySchema':
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>{ ... full JSON Schema ... }
 </code></pre></div>
 <h3 id="robust-parsing">Robust parsing<a class="headerlink" href="#robust-parsing" title="Permanent link">&para;</a></h3>
@@ -1853,7 +1893,7 @@ models.</p>
 <hr />
 <h2 id="tips-for-json-mode">Tips for JSON mode<a class="headerlink" href="#tips-for-json-mode" title="Permanent link">&para;</a></h2>
 <h3 id="use-a-low-temperature">Use a low temperature<a class="headerlink" href="#use-a-low-temperature" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">llm</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </code></pre></div>
 <p>Deterministic output makes the model far more likely to produce clean JSON.</p>
 <h3 id="keep-schemas-focused">Keep schemas focused<a class="headerlink" href="#keep-schemas-focused" title="Permanent link">&para;</a></h3>
@@ -1863,8 +1903,8 @@ for guidance — it matters even more in JSON mode.</p>
 <h3 id="combine-with-a-fallback-model">Combine with a fallback model<a class="headerlink" href="#combine-with-a-fallback-model" title="Permanent link">&para;</a></h3>
 <p>A small local model in JSON mode with a capable cloud model as fallback gives a
 good cost/reliability balance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">local</span>    <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama3.1&quot;</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;http://localhost:11434/v1&quot;</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">fallback</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">local</span>    <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"llama3.1"</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:11434/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">fallback</span> <span class="o">=</span> <span class="n">ChatOpenAI</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">result</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">extract_data</span><span class="p">(</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">local</span><span class="p">,</span> <span class="n">MySchema</span><span class="p">,</span> <span class="n">messages</span><span class="p">,</span>
@@ -1937,11 +1977,11 @@ good cost/reliability balance:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
 
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
 <script
